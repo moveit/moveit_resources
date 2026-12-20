@@ -49,6 +49,14 @@ def generate_launch_description():
         description="ROS 2 control hardware interface type to use for the launch file -- possible values: [mock_components, isaac]",
     )
 
+    # The gripper action type differs between distros, like the controller in
+    # ros2_controllers.yaml: Jazzy+ uses ParallelGripperCommand, Humble uses
+    # GripperCommand (config/gripper_moveit_controllers.humble.yaml).
+    moveit_controllers_path = distro_specific_path(
+        get_package_share_directory("moveit_resources_panda_moveit_config"),
+        "config/gripper_moveit_controllers.yaml",
+    )
+
     moveit_config = (
         MoveItConfigsBuilder("moveit_resources_panda")
         .robot_description(
@@ -63,7 +71,7 @@ def generate_launch_description():
         .planning_scene_monitor(
             publish_robot_description=True, publish_robot_description_semantic=True
         )
-        .trajectory_execution(file_path="config/gripper_moveit_controllers.yaml")
+        .trajectory_execution(file_path=moveit_controllers_path)
         .planning_pipelines(
             pipelines=["ompl", "chomp", "pilz_industrial_motion_planner", "stomp"]
         )

@@ -24,9 +24,11 @@ moveit_simple_controller_manager:
       - panda_joint6
       - panda_joint7
 
+  # Jazzy and newer: panda_hand_controller is a parallel_gripper_action_controller,
+  # which serves control_msgs/action/ParallelGripperCommand
   panda_hand_controller:
     action_ns: gripper_cmd
-    type: GripperCommand
+    type: ParallelGripperCommand
     default: true
     joints:
       - panda_finger_joint1
